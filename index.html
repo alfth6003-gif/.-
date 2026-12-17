@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
+  <title>دوري مجمع الفتح التعليمي</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <span class="eyebrow">مجمع الفتح التعليمي <span class="eyebrow-dot">●</span> الموسم الرياضي</span>
+      <h1>دوري المدارس</h1>
+      <p>هنا تُصنع اللحظات… وهنا يبدأ الأبطال</p>
+      <span class="hero-tag">SCHOOLS LEAGUE · FOOTBALL</span>
+    </div>
+    <div class="hero-ball" aria-hidden="true">⚽</div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid" aria-label="إحصائيات الدوري">
+      <article class="stat-card"><span class="stat-icon">🏆</span><div><strong id="teamStat">4</strong><span>فرق مشاركة</span></div></article>
+      <article class="stat-card"><span class="stat-icon">⚽</span><div><strong id="matchStat">45</strong><span>مباراة مجدولة</span></div></article>
+      <article class="stat-card"><span class="stat-icon">✓</span><div><strong id="playedStat">0</strong><span>مباراة مكتملة</span></div></article>
+      <article class="stat-card quote-card"><span class="stat-icon">✦</span><div><strong>كن بطلاً</strong><span>فالإنجاز يبدأ بخطوة</span></div></article>
+    </section>
+
+    <section class="intro">
+      <div>
+        <span class="section-kicker">الموسم الرياضي</span>
+        <h2>اختر فريقك</h2>
+        <p>كل فريق له حكايته… افتح بطاقة الفريق لمتابعة مشواره في الدوري.</p>
+      </div>
+      <div class="admin-entry"><button class="outline-btn lock-only" id="loginToggle" type="button" aria-label="دخول المشرفة" title="دخول المشرفة">🔒</button><button class="outline-btn" id="editToggle" type="button" hidden>✓ إنهاء التعديل</button><button class="light-btn" id="logoutBtn" type="button" hidden>تسجيل الخروج</button></div>
+    </section>
+
+    <section class="team-grid" id="teamCards" aria-label="الفرق"></section>
+
+    <section class="schedule-section" id="scheduleSection">
+      <div class="schedule-heading">
+        <div>
+          <span class="section-kicker">رحلة المنافسة</span>
+          <h2 id="selectedTeamTitle">اختر فريقًا</h2>
+          <p id="selectedTeamSubtitle"></p>
+        </div>
+        <div class="summary" id="summary"></div>
+      </div>
+
+      <div class="team-change-notice" id="teamChangeNotice" role="status" aria-live="polite" hidden>↓ تم تحديث جدول الفريق — جدول المباريات بالأسفل</div>
+
+      <div class="toolbar" id="tableTools" hidden>
+        <button class="primary-btn" id="addRowBtn" type="button">＋ إضافة مباراة</button>
+        <button class="light-btn" id="addColumnBtn" type="button">＋ إضافة عمود</button>
+        <span class="toolbar-note">يمكنك تعديل أسماء الأعمدة وحذف الصفوف والأعمدة من الجدول.</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead id="tableHead"></thead>
+          <tbody id="matchRows"><tr><td class="empty-state">اختر أحد الفرق لعرض جدول مبارياته.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="hint" id="editHint">لتعديل البيانات، فعّل لوحة التحكم أولاً.</p>
+      <div class="actions" id="editActions" hidden>
+        <button class="primary-btn" id="saveBtn" type="button">حفظ التعديلات</button>
+        <button class="light-btn" id="exportBtn" type="button">تنزيل نسخة البيانات</button>
+        <label class="light-btn upload-label">استيراد نسخة بيانات<input type="file" id="importFile" accept="application/json"></label>
+      </div>
+      <p class="notice">تُحفظ التعديلات محليًا عند عدم إعداد السحابة. بعد إعداد قاعدة البيانات، تتم مزامنتها لجميع الزوار. احتفظ بنسخة احتياطية دوريًا.</p>
+    </section>
+
+    <section class="motivation"><span>⚽</span><div><strong>اللعب بروح الفريق… والفوز بروح الأبطال</strong><p>بالتوفيق لجميع الفرق المشاركة</p></div><span>🏆</span></section>
+  </main>
+
+  <footer><strong>مجمع الفتح التعليمي</strong><span>دوري المدارس · شغف، منافسة، إنجاز</span></footer>
+
+  <div class="login-overlay" id="loginOverlay" hidden>
+    <form class="login-box" id="loginForm">
+      <button class="login-close" id="loginClose" type="button" aria-label="إغلاق">×</button>
+      <span class="login-lock">🔐</span>
+      <h2>دخول المشرفة</h2>
+      <p>أدخل رمز الدخول لفتح أدوات تعديل الدوري.</p>
+      <input id="adminPassword" type="password" placeholder="رمز الدخول" autocomplete="current-password" required>
+      <p class="login-error" id="loginError" hidden>كلمة المرور غير صحيحة، حاولي مرة أخرى.</p>
+      <button class="primary-btn login-submit" type="submit">دخول لوحة التحكم</button>
+    </form>
+  </div>
+</body>
+</html>
